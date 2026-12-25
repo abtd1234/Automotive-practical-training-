@@ -280,3 +280,189 @@ function toggleEngineAnimation() {
 
 document.querySelector('[data-page="animation"]')
   .addEventListener("click", displayEngineAnimation);
+// FOUR STROKE ENGINE CYCLE
+
+const engineCycles = [
+
+  {
+    title: "1. INTAKE STROKE",
+    description:
+      "The intake valve opens and the piston moves downward. Air-fuel mixture enters the cylinder."
+  },
+
+  {
+    title: "2. COMPRESSION STROKE",
+    description:
+      "Both valves are closed. The piston moves upward and compresses the mixture."
+  },
+
+  {
+    title: "3. POWER STROKE",
+    description:
+      "The spark ignites the mixture in a petrol engine. Expanding gases push the piston downward."
+  },
+
+  {
+    title: "4. EXHAUST STROKE",
+    description:
+      "The exhaust valve opens. The piston moves upward and pushes exhaust gases out."
+  }
+
+];
+
+let currentCycle = 0;
+
+function startEngineCycle() {
+
+  currentCycle = 0;
+
+  showNextCycle();
+
+}
+
+function showNextCycle() {
+
+  const title =
+    document.getElementById("cycleTitle");
+
+  const description =
+    document.getElementById("cycleDescription");
+
+  if (!title || !description) return;
+
+  const cycle = engineCycles[currentCycle];
+
+  title.textContent = cycle.title;
+
+  description.textContent = cycle.description;
+
+  currentCycle++;
+
+  if (currentCycle < engineCycles.length) {
+
+    setTimeout(showNextCycle, 4000);
+
+  }
+
+}
+/* ENGINE COMPONENTS TRAINING */
+
+const engineComponents = [
+
+  {
+    name: "Cylinder Block",
+    amharic: "የሲሊንደር ብሎክ",
+    function: "Supports the main engine components and contains the cylinders."
+  },
+
+  {
+    name: "Cylinder Head",
+    amharic: "የሲሊንደር ራስ",
+    function: "Covers the cylinders and houses valves and other components."
+  },
+
+  {
+    name: "Piston",
+    amharic: "ፒስተን",
+    function: "Moves inside the cylinder and transfers combustion force."
+  },
+
+  {
+    name: "Connecting Rod",
+    amharic: "ማገናኛ ዘንግ",
+    function: "Connects the piston to the crankshaft."
+  },
+
+  {
+    name: "Crankshaft",
+    amharic: "ክራንክሻፍት",
+    function: "Converts reciprocating motion into rotary motion."
+  },
+
+  {
+    name: "Camshaft",
+    amharic: "ካምሻፍት",
+    function: "Controls the opening and closing of engine valves."
+  },
+
+  {
+    name: "Intake Valve",
+    amharic: "የመግቢያ ቫልቭ",
+    function: "Allows fresh air or air-fuel mixture into the cylinder."
+  },
+
+  {
+    name: "Exhaust Valve",
+    amharic: "የማስወጫ ቫልቭ",
+    function: "Allows exhaust gases to leave the cylinder."
+  }
+
+];
+
+function displayEngineComponents() {
+
+  const container =
+    document.getElementById("lessonContainer");
+
+  container.innerHTML = `
+    <h2>Engine Components</h2>
+    <div class="dashboard">
+      ${engineComponents.map((part, index) => `
+        <div class="card">
+          <h3>${index + 1}. ${part.name}</h3>
+          <p><strong>አማርኛ:</strong> ${part.amharic}</p>
+          <p><strong>Function:</strong> ${part.function}</p>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+const engineComponents = [
+  {
+    name: "Piston",
+    amharic: "ፒስተን",
+    function: "Moves inside the cylinder."
+  },
+  {
+    name: "Crankshaft",
+    amharic: "ክራንክሻፍት",
+    function: "Converts motion into rotation."
+  },
+  {
+    name: "Cylinder Head",
+    amharic: "የሲሊንደር ራስ",
+    function: "Covers the top of the cylinder."
+  }
+];
+function displayEngineComponents() {
+
+  const container =
+    document.getElementById("lessonContainer");
+
+  container.innerHTML = "";
+
+  engineComponents.forEach(part => {
+
+    container.innerHTML += `
+      <div class="card">
+
+        <h3>${part.name}</h3>
+
+        <p>አማርኛ: ${part.amharic}</p>
+
+        <p>Function: ${part.function}</p>
+
+      </div>
+    `;
+
+  });
+
+}
+// SHOW ENGINE COMPONENTS WHEN LESSONS IS OPEN
+
+document.querySelector('[data-page="lessons"]')
+  .addEventListener("click", function() {
+
+    displayEngineComponents();
+
+  });
