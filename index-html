@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+  <title>Auto Tech 3D</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <h1>🚗 AUTO TECH 3D</h1>
+    <p>Automotive Practical Training System</p>
+  </header>
+
+  <main>
+    <section class="welcome">
+      <h2>Welcome to Automotive Training</h2>
+      <p>Learn Automotive Technology
+         through Practical Lessons and Animation.</p>
+    </section>
+
+    <section class="modules">
+
+      <div class="module">
+        <h3>🔧 Engine System</h3>
+        <p>Engine maintenance and repair.</p>
+      </div>
+
+      <div class="module">
+        <h3>⚙️ Transmission</h3>
+        <p>Clutch and gearbox training.</p>
+      </div>
+
+      <div class="module">
+        <h3>🛑 Brake System</h3>
+        <p>Brake inspection and maintenance.</p>
+      </div>
+
+      <div class="module">
+        <h3>🔋 Electrical System</h3>
+        <p>Battery, starter and alternator.</p>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <p>Auto Tech 3D | Version 1.0</p>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
