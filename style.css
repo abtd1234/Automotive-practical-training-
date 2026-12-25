@@ -6,91 +6,129 @@
 
 body {
   font-family: Arial, sans-serif;
-  background: #f1f5f3;
-  color: #20352a;
+  background: #f1f5f9;
+  color: #1e293b;
+  line-height: 1.6;
 }
 
-header {
-  background: #176b45;
+.header {
+  background: linear-gradient(135deg, #071e36, #087e8b);
   color: white;
   text-align: center;
-  padding: 25px 15px;
+  padding: 30px 15px;
 }
 
-header h1 {
-  font-size: 27px;
-  margin-bottom: 10px;
+.header h1 {
+  font-size: 30px;
+  margin-bottom: 8px;
 }
 
-header p {
+.header p {
+  font-size: 15px;
+}
+
+.navbar {
+  background: #102a43;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+}
+
+.navbar button {
+  background: #087e8b;
+  color: white;
+  border: none;
+  padding: 11px 16px;
+  border-radius: 6px;
+  cursor: pointer;
   font-size: 14px;
+}
+
+.navbar button:hover {
+  background: #06a6a6;
 }
 
 main {
-  max-width: 1000px;
-  margin: auto;
-  padding: 20px;
+  max-width: 1100px;
+  margin: 25px auto;
+  padding: 15px;
+  min-height: 450px;
 }
 
-.welcome {
-  background: white;
-  padding: 25px;
-  border-radius: 12px;
-  margin-bottom: 20px;
-  border-left: 5px solid #176b45;
+.page {
+  display: none;
 }
 
-.welcome h2 {
-  color: #176b45;
-  margin-bottom: 12px;
+.page.active {
+  display: block;
 }
 
-.welcome p {
-  line-height: 1.7;
+h2 {
+  color: #075985;
+  margin-bottom: 18px;
 }
 
-.modules {
+.dashboard {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(220px, 1fr)
-  );
-  gap: 15px;
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-top: 25px;
 }
 
-.module {
+.card {
   background: white;
-  padding: 22px;
   border-radius: 12px;
-  box-shadow: 0 3px 10px #00000012;
-  transition: 0.3s;
+  padding: 22px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+  border-left: 5px solid #0891b2;
 }
 
-.module:hover {
-  transform: translateY(-4px);
+.card h3 {
+  color: #087e8b;
+  margin-bottom: 10px;
 }
 
-.module h3 {
-  color: #176b45;
-  margin-bottom: 12px;
+.card p {
+  color: #475569;
 }
 
-.module p {
-  line-height: 1.6;
-  font-size: 14px;
+.card button {
+  background: #087e8b;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  margin-top: 12px;
+  cursor: pointer;
+}
+
+#lessonDetails,
+#animationContainer {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 20px;
+  min-height: 120px;
 }
 
 footer {
-  background: #176b45;
+  background: #102a43;
   color: white;
   text-align: center;
-  padding: 18px;
+  padding: 20px;
   margin-top: 30px;
 }
 
 @media (max-width: 600px) {
-  header h1 {
-    font-size: 22px;
+  .header h1 {
+    font-size: 23px;
+  }
+
+  .navbar button {
+    flex: 1 1 40%;
   }
 
   main {
