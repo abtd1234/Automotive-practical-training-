@@ -220,3 +220,63 @@ displayLevels();
 displayLessons();
 
 console.log("AUTO TECH 3D System Loaded Successfully");
+// ENGINE ANIMATION LAB
+
+function displayEngineAnimation() {
+
+  const container = document.getElementById(
+    "animationContainer"
+  );
+
+  container.innerHTML = `
+    <div class="animation-box">
+
+      <h2>Engine Piston Animation</h2>
+
+      <p>Four-stroke engine piston movement demonstration.</p>
+
+      <div class="engine-animation">
+
+        <div class="engine-body">
+
+          <div class="piston"></div>
+
+        </div>
+
+        <div class="crankshaft"></div>
+
+      </div>
+
+      <p class="animation-label">
+        Piston Moving Demonstration
+      </p>
+
+      <button onclick="toggleEngineAnimation()">
+        Start / Stop Animation
+      </button>
+
+    </div>
+  `;
+}
+
+function toggleEngineAnimation() {
+
+  const piston = document.querySelector(".piston");
+  const crankshaft = document.querySelector(".crankshaft");
+
+  if (!piston || !crankshaft) return;
+
+  const isPaused =
+    piston.style.animationPlayState === "paused";
+
+  piston.style.animationPlayState =
+    isPaused ? "running" : "paused";
+
+  crankshaft.style.animationPlayState =
+    isPaused ? "running" : "paused";
+}
+
+// Load animation when opening Animation Lab
+
+document.querySelector('[data-page="animation"]')
+  .addEventListener("click", displayEngineAnimation);
