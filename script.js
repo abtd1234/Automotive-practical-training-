@@ -330,3 +330,38 @@ if (document.readyState === "loading") {
   connectAllLessonCards();
 
 }
+// ==================================
+// CONNECT ALL DASHBOARD MODULES
+// ==================================
+
+document.querySelectorAll("main .modules").forEach(group => {
+
+  group.querySelectorAll(".module").forEach(card => {
+
+    const heading = card.querySelector("h3");
+
+    if (!heading) return;
+
+    const name = heading.textContent
+      .replace(/[^\w\s]/g, "")
+      .trim();
+
+    card.style.cursor = "pointer";
+
+    card.addEventListener("click", function() {
+
+      const lessonName = Object.keys(lessons).find(
+        key => key.toLowerCase() === name.toLowerCase()
+      );
+
+      if (lessonName) {
+        openLesson(lessonName);
+      } else {
+        alert("Lesson not available: " + name);
+      }
+
+    });
+
+  });
+
+});
