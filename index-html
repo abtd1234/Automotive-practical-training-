@@ -100,6 +100,53 @@
     </div>
 
   </section>
+  <section id="animation" class="page">
+
+  <h2>3D Animation Laboratory</h2>
+
+  <div id="animationContainer"></div>
+
+  <div class="engine-cycles">
+
+    <h2>Four-Stroke Engine Cycle</h2>
+
+    <div class="cycle-grid">
+
+      <div class="card">
+        <h3>1. Intake Stroke</h3>
+        <p>Air-fuel mixture enters the cylinder.</p>
+      </div>
+
+      <div class="card">
+        <h3>2. Compression Stroke</h3>
+        <p>The piston compresses the mixture.</p>
+      </div>
+
+      <div class="card">
+        <h3>3. Power Stroke</h3>
+        <p>Combustion pushes the piston downward.</p>
+      </div>
+
+      <div class="card">
+        <h3>4. Exhaust Stroke</h3>
+        <p>Burned gases leave the cylinder.</p>
+      </div>
+
+    </div>
+
+    <button onclick="startEngineCycle()">
+      Start Four-Stroke Cycle
+    </button>
+
+    <h3 id="cycleTitle">Ready to Start</h3>
+
+    <p id="cycleDescription">
+      Select Start to learn the engine cycle.
+    </p>
+
+  </div>
+
+</section>
 
 </main>
 
