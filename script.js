@@ -1,5 +1,8 @@
+// ========================================
 // AUTO TECH 3D
-// Main JavaScript System
+// MAIN JAVASCRIPT SYSTEM
+// ========================================
+
 
 // 1. TRAINING LEVELS
 
@@ -69,7 +72,53 @@ const lessons = [
 ];
 
 
-// 3. PAGE NAVIGATION
+// 3. ENGINE COMPONENTS
+
+const engineComponents = [
+  {
+    name: "Cylinder Block",
+    amharic: "የሲሊንደር ብሎክ",
+    function: "Supports the main engine components and contains the cylinders."
+  },
+  {
+    name: "Cylinder Head",
+    amharic: "የሲሊንደር ራስ",
+    function: "Covers the cylinders and houses valves."
+  },
+  {
+    name: "Piston",
+    amharic: "ፒስተን",
+    function: "Moves inside the cylinder and transfers combustion force."
+  },
+  {
+    name: "Connecting Rod",
+    amharic: "ማገናኛ ዘንግ",
+    function: "Connects the piston to the crankshaft."
+  },
+  {
+    name: "Crankshaft",
+    amharic: "ክራንክሻፍት",
+    function: "Converts reciprocating motion into rotary motion."
+  },
+  {
+    name: "Camshaft",
+    amharic: "ካምሻፍት",
+    function: "Controls the opening and closing of engine valves."
+  },
+  {
+    name: "Intake Valve",
+    amharic: "የመግቢያ ቫልቭ",
+    function: "Allows fresh air or air-fuel mixture into the cylinder."
+  },
+  {
+    name: "Exhaust Valve",
+    amharic: "የማስወጫ ቫልቭ",
+    function: "Allows exhaust gases to leave the cylinder."
+  }
+];
+
+
+// 4. PAGE NAVIGATION
 
 const navButtons =
   document.querySelectorAll(".navbar button");
@@ -94,12 +143,16 @@ navButtons.forEach(button => {
       selectedPage.classList.add("active");
     }
 
+    if (pageId === "animation") {
+      displayEngineAnimation();
+    }
+
   });
 
 });
 
 
-// 4. DISPLAY TRAINING LEVELS
+// 5. DISPLAY TRAINING LEVELS
 
 function displayLevels() {
 
@@ -107,6 +160,305 @@ function displayLevels() {
     document.getElementById("levelContainer");
 
   container.innerHTML = "";
+
+  levels.forEach(level => {
+
+    container.innerHTML += `
+      <div class="card">
+
+        <h3>${level.name}</h3>
+
+        <p>${level.description}</p>
+
+        <button onclick="showLevelLessons('${level.name}')">
+          View Lessons
+        </button>
+
+      </div>
+    `;
+
+  });
+
+}
+
+
+// 6. DISPLAY LESSONS
+
+function displayLessons(selectedLevel = "") {
+
+  const container =
+    document.getElementById("lessonContainer");
+
+  container.innerHTML = "";
+
+  const filteredLessons = lessons.filter(lesson => {
+
+    return selectedLevel === "" ||
+      lesson.level === selectedLevel;
+
+  });
+
+  filteredLessons.forEach(lesson => {
+
+    const index = lessons.indexOf(lesson);
+
+    container.innerHTML += `
+      <div class="card">
+
+        <h3>${lesson.title}</h3>
+
+        <p>${lesson.level}</p>
+
+        <p>${lesson.description}</p>
+
+        <button onclick="showLessonDetails(${index})">
+          Open Lesson
+        </button>
+
+      </div>
+    `;
+
+  });
+
+}
+
+
+// 7. SHOW LESSON DETAILS
+
+function showLessonDetails(index) {
+
+  const lesson = lessons[index];
+
+  if (!lesson) return;
+
+  const details =
+    document.getElementById("lessonDetails");
+
+  details.innerHTML = `
+
+    <h2>${lesson.title}</h2>
+
+    <p><strong>Training Level:</strong>
+    ${lesson.level}</p>
+
+    <p><strong>Description:</strong>
+    ${lesson.description}</p>
+
+  `;
+
+  // Show engine components inside Engine System lesson
+
+  if (lesson.title === "Engine System") {
+
+    details.innerHTML += `
+      <h2>Engine Components Training</h2>
+      <div class="dashboard" id="engineComponentContainer"></div>
+    `;
+
+    displayEngineComponents();
+
+  }
+
+}
+
+
+// 8. DISPLAY ENGINE COMPONENTS
+
+function displayEngineComponents() {
+
+  const container =
+    document.getElementById("engineComponentContainer");
+
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  engineComponents.forEach((part, index) => {
+
+    container.innerHTML += `
+      <div class="card">
+
+        <h3>${index + 1}. ${part.name}</h3>
+
+        <p><strong>አማርኛ:</strong>
+        ${part.amharic}</p>
+
+        <p><strong>Function:</strong>
+        ${part.function}</p>
+
+      </div>
+    `;
+
+  });
+
+}
+
+
+// 9. FILTER LESSONS BY LEVEL
+
+function showLevelLessons(levelName) {
+
+  pages.forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById("lessons")
+    .classList.add("active");
+
+  displayLessons(levelName);
+
+  document.getElementById("lessonDetails")
+    .innerHTML = "";
+
+}
+
+
+// 10. ENGINE ANIMATION LAB
+
+function displayEngineAnimation() {
+
+  const container =
+    document.getElementById("animationContainer");
+
+  if (!container) return;
+
+  container.innerHTML = `
+
+    <div class="animation-box">
+
+      <h2>Engine Piston Animation</h2>
+
+      <p>Four-stroke engine piston movement demonstration.</p>
+
+      <div class="engine-animation">
+
+        <div class="engine-body">
+
+          <div class="piston"></div>
+
+        </div>
+
+        <div class="crankshaft"></div>
+
+      </div>
+
+      <p class="animation-label">
+        Piston Moving Demonstration
+      </p>
+
+      <button onclick="toggleEngineAnimation()">
+        Start / Stop Animation
+      </button>
+
+    </div>
+
+  `;
+
+}
+
+
+function toggleEngineAnimation() {
+
+  const piston =
+    document.querySelector(".piston");
+
+  const crankshaft =
+    document.querySelector(".crankshaft");
+
+  if (!piston || !crankshaft) return;
+
+  const isPaused =
+    piston.style.animationPlayState === "paused";
+
+  const newState =
+    isPaused ? "running" : "paused";
+
+  piston.style.animationPlayState = newState;
+
+  crankshaft.style.animationPlayState = newState;
+
+}
+
+
+// 11. FOUR-STROKE ENGINE CYCLE
+
+const engineCycles = [
+
+  {
+    title: "1. INTAKE STROKE",
+    description:
+      "The intake valve opens and the piston moves downward. Air-fuel mixture enters the cylinder."
+  },
+
+  {
+    title: "2. COMPRESSION STROKE",
+    description:
+      "Both valves are closed. The piston moves upward and compresses the mixture."
+  },
+
+  {
+    title: "3. POWER STROKE",
+    description:
+      "The spark ignites the mixture in a petrol engine. Expanding gases push the piston downward."
+  },
+
+  {
+    title: "4. EXHAUST STROKE",
+    description:
+      "The exhaust valve opens. The piston moves upward and pushes exhaust gases out."
+  }
+
+];
+
+let currentCycle = 0;
+let cycleTimer = null;
+
+
+function startEngineCycle() {
+
+  clearTimeout(cycleTimer);
+
+  currentCycle = 0;
+
+  showNextCycle();
+
+}
+
+
+function showNextCycle() {
+
+  const title =
+    document.getElementById("cycleTitle");
+
+  const description =
+    document.getElementById("cycleDescription");
+
+  if (!title || !description) return;
+
+  const cycle = engineCycles[currentCycle];
+
+  title.textContent = cycle.title;
+
+  description.textContent = cycle.description;
+
+  currentCycle++;
+
+  if (currentCycle < engineCycles.length) {
+
+    cycleTimer = setTimeout(showNextCycle, 4000);
+
+  }
+
+}
+
+
+// 12. INITIALIZE SYSTEM
+
+displayLevels();
+
+displayLessons();
+
+console.log("AUTO TECH 3D System Loaded Successfully");
 
   levels.forEach(level => {
 
@@ -220,249 +572,3 @@ displayLevels();
 displayLessons();
 
 console.log("AUTO TECH 3D System Loaded Successfully");
-// ENGINE ANIMATION LAB
-
-function displayEngineAnimation() {
-
-  const container = document.getElementById(
-    "animationContainer"
-  );
-
-  container.innerHTML = `
-    <div class="animation-box">
-
-      <h2>Engine Piston Animation</h2>
-
-      <p>Four-stroke engine piston movement demonstration.</p>
-
-      <div class="engine-animation">
-
-        <div class="engine-body">
-
-          <div class="piston"></div>
-
-        </div>
-
-        <div class="crankshaft"></div>
-
-      </div>
-
-      <p class="animation-label">
-        Piston Moving Demonstration
-      </p>
-
-      <button onclick="toggleEngineAnimation()">
-        Start / Stop Animation
-      </button>
-
-    </div>
-  `;
-}
-
-function toggleEngineAnimation() {
-
-  const piston = document.querySelector(".piston");
-  const crankshaft = document.querySelector(".crankshaft");
-
-  if (!piston || !crankshaft) return;
-
-  const isPaused =
-    piston.style.animationPlayState === "paused";
-
-  piston.style.animationPlayState =
-    isPaused ? "running" : "paused";
-
-  crankshaft.style.animationPlayState =
-    isPaused ? "running" : "paused";
-}
-
-// Load animation when opening Animation Lab
-
-document.querySelector('[data-page="animation"]')
-  .addEventListener("click", displayEngineAnimation);
-// FOUR STROKE ENGINE CYCLE
-
-const engineCycles = [
-
-  {
-    title: "1. INTAKE STROKE",
-    description:
-      "The intake valve opens and the piston moves downward. Air-fuel mixture enters the cylinder."
-  },
-
-  {
-    title: "2. COMPRESSION STROKE",
-    description:
-      "Both valves are closed. The piston moves upward and compresses the mixture."
-  },
-
-  {
-    title: "3. POWER STROKE",
-    description:
-      "The spark ignites the mixture in a petrol engine. Expanding gases push the piston downward."
-  },
-
-  {
-    title: "4. EXHAUST STROKE",
-    description:
-      "The exhaust valve opens. The piston moves upward and pushes exhaust gases out."
-  }
-
-];
-
-let currentCycle = 0;
-
-function startEngineCycle() {
-
-  currentCycle = 0;
-
-  showNextCycle();
-
-}
-
-function showNextCycle() {
-
-  const title =
-    document.getElementById("cycleTitle");
-
-  const description =
-    document.getElementById("cycleDescription");
-
-  if (!title || !description) return;
-
-  const cycle = engineCycles[currentCycle];
-
-  title.textContent = cycle.title;
-
-  description.textContent = cycle.description;
-
-  currentCycle++;
-
-  if (currentCycle < engineCycles.length) {
-
-    setTimeout(showNextCycle, 4000);
-
-  }
-
-}
-/* ENGINE COMPONENTS TRAINING */
-
-const engineComponents = [
-
-  {
-    name: "Cylinder Block",
-    amharic: "የሲሊንደር ብሎክ",
-    function: "Supports the main engine components and contains the cylinders."
-  },
-
-  {
-    name: "Cylinder Head",
-    amharic: "የሲሊንደር ራስ",
-    function: "Covers the cylinders and houses valves and other components."
-  },
-
-  {
-    name: "Piston",
-    amharic: "ፒስተን",
-    function: "Moves inside the cylinder and transfers combustion force."
-  },
-
-  {
-    name: "Connecting Rod",
-    amharic: "ማገናኛ ዘንግ",
-    function: "Connects the piston to the crankshaft."
-  },
-
-  {
-    name: "Crankshaft",
-    amharic: "ክራንክሻፍት",
-    function: "Converts reciprocating motion into rotary motion."
-  },
-
-  {
-    name: "Camshaft",
-    amharic: "ካምሻፍት",
-    function: "Controls the opening and closing of engine valves."
-  },
-
-  {
-    name: "Intake Valve",
-    amharic: "የመግቢያ ቫልቭ",
-    function: "Allows fresh air or air-fuel mixture into the cylinder."
-  },
-
-  {
-    name: "Exhaust Valve",
-    amharic: "የማስወጫ ቫልቭ",
-    function: "Allows exhaust gases to leave the cylinder."
-  }
-
-];
-
-function displayEngineComponents() {
-
-  const container =
-    document.getElementById("lessonContainer");
-
-  container.innerHTML = `
-    <h2>Engine Components</h2>
-    <div class="dashboard">
-      ${engineComponents.map((part, index) => `
-        <div class="card">
-          <h3>${index + 1}. ${part.name}</h3>
-          <p><strong>አማርኛ:</strong> ${part.amharic}</p>
-          <p><strong>Function:</strong> ${part.function}</p>
-        </div>
-      `).join("")}
-    </div>
-  `;
-}
-const engineComponents = [
-  {
-    name: "Piston",
-    amharic: "ፒስተን",
-    function: "Moves inside the cylinder."
-  },
-  {
-    name: "Crankshaft",
-    amharic: "ክራንክሻፍት",
-    function: "Converts motion into rotation."
-  },
-  {
-    name: "Cylinder Head",
-    amharic: "የሲሊንደር ራስ",
-    function: "Covers the top of the cylinder."
-  }
-];
-function displayEngineComponents() {
-
-  const container =
-    document.getElementById("lessonContainer");
-
-  container.innerHTML = "";
-
-  engineComponents.forEach(part => {
-
-    container.innerHTML += `
-      <div class="card">
-
-        <h3>${part.name}</h3>
-
-        <p>አማርኛ: ${part.amharic}</p>
-
-        <p>Function: ${part.function}</p>
-
-      </div>
-    `;
-
-  });
-
-}
-// SHOW ENGINE COMPONENTS WHEN LESSONS IS OPEN
-
-document.querySelector('[data-page="lessons"]')
-  .addEventListener("click", function() {
-
-    displayEngineComponents();
-
-  });
