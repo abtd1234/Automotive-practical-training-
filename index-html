@@ -13,121 +13,99 @@
 
 <body>
 
-<header>
+<header class="header">
   <h1>🚗 AUTO TECH 3D</h1>
   <p>Automotive Practical Training System</p>
 </header>
 
+<nav class="navbar">
+  <button data-page="home">Home</button>
+  <button data-page="levels">Training Levels</button>
+  <button data-page="lessons">Lessons</button>
+  <button data-page="animation">Animation Lab</button>
+</nav>
+
 <main>
 
-  <section class="welcome">
+  <section id="home" class="page active">
+
     <h2>Welcome to AUTO TECH 3D</h2>
+
     <p>
       Learn Automotive Technology through
-      Practical Lessons, 2D and 3D Animation.
+      practical lessons, diagrams and animations.
     </p>
-  </section>
 
-  <section class="welcome">
-    <h2>Training Levels</h2>
+    <div class="dashboard">
 
-    <div class="modules">
+      <div class="card">
+        <h3>Level I</h3>
+        <p>Basic Automotive Technology</p>
+      </div>
 
-   <div class="module"
-     onclick="openLesson('Level I')">
-
-  <h3>Level I</h3>
-  <p>Basic Automotive Skills</p>
-
-</div> 
-
-      <div class="module">
+      <div class="card">
         <h3>Level II</h3>
-        <p>Automotive Maintenance</p>
+        <p>Intermediate Automotive Technology</p>
       </div>
 
-      <div class="module">
+      <div class="card">
         <h3>Level III</h3>
-        <p>Advanced Automotive Skills</p>
+        <p>Advanced Automotive Technology</p>
       </div>
 
-      <div class="module">
+      <div class="card">
         <h3>Level IV</h3>
-        <p>Advanced Diagnosis and Repair</p>
+        <p>Advanced Practical Training</p>
       </div>
 
     </div>
+
   </section>
 
-  <section>
-    <h2 style="margin-bottom:15px;">
-      Practical Training Modules
-    </h2>
 
-    <div class="modules">
+  <section id="levels" class="page">
 
-      <div class="module">
-        <h3>🔧 Engine System</h3>
-        <p>Engine maintenance and repair.</p>
-      </div>
+    <h2>Automotive Training Levels</h2>
 
-      <div class="module">
-        <h3>⚙️ Transmission</h3>
-        <p>Clutch and gearbox training.</p>
-      </div>
-
-      <div class="module">
-        <h3>🛑 Brake System</h3>
-        <p>Brake inspection and servicing.</p>
-      </div>
-
-      <div class="module">
-        <h3>🔋 Electrical System</h3>
-        <p>Battery, starter and alternator.</p>
-      </div>
-
-      <div class="module">
-        <h3>⛽ Fuel System</h3>
-        <p>Fuel supply and injection.</p>
-      </div>
-
-      <div class="module">
-        <h3>🌡️ Cooling System</h3>
-        <p>Radiator and cooling maintenance.</p>
-      </div>
-
-      <div class="module">
-        <h3>🚘 Suspension</h3>
-        <p>Steering and suspension systems.</p>
-      </div>
-
-      <div class="module">
-        <h3>🎬 Animation Lab</h3>
-        <p>2D and 3D practical demonstrations.</p>
-      </div>
+    <div id="levelContainer" class="dashboard">
 
     </div>
+
   </section>
- <section class="welcome" id="lessonArea">
 
-  <h2 id="lessonTitle">
-    Practical Learning Center
-  </h2>
 
-  <p id="lessonDescription">
-    Select a training level or module
-    to start learning.
-  </p>
+  <section id="lessons" class="page">
 
-  <div id="lessonContent"></div>
+    <h2>Automotive Practical Lessons</h2>
 
-</section> 
+    <div id="lessonContainer" class="dashboard">
+
+    </div>
+
+    <div id="lessonDetails">
+
+    </div>
+
+  </section>
+
+
+  <section id="animation" class="page">
+
+    <h2>3D Animation Laboratory</h2>
+
+    <div id="animationContainer">
+
+      <p>Automotive Animation will appear here.</p>
+
+    </div>
+
+  </section>
 
 </main>
 
 <footer>
   <p>AUTO TECH 3D | Version 1.0</p>
-  <p>Automotive Practical Training</p>
+  <p>Automotive Practical Training System</p>
 </footer>
 
 <script src="script.js"></script>
