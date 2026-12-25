@@ -1,367 +1,222 @@
-// ==================================
-// AUTO TECH 3D - COMPLETE LESSON MODULES
-// ==================================
+// AUTO TECH 3D
+// Main JavaScript System
 
-const lessons = {
+// 1. TRAINING LEVELS
 
-  "Level I": {
-    title: "Level I Automotive Training",
-    topics: [
-      "Workshop Safety",
-      "Automotive Hand Tools",
-      "Vehicle Identification",
-      "Engine Introduction",
-      "Basic Vehicle Inspection"
-    ]
+const levels = [
+  {
+    name: "Level I",
+    description: "Basic Automotive Technology"
   },
-
-  "Level II": {
-    title: "Level II Automotive Training",
-    topics: [
-      "Engine Maintenance",
-      "Cooling System",
-      "Lubrication System",
-      "Battery Maintenance",
-      "Basic Transmission Maintenance"
-    ]
+  {
+    name: "Level II",
+    description: "Intermediate Automotive Technology"
   },
-
-  "Level III": {
-    title: "Level III Automotive Training",
-    topics: [
-      "Engine Diagnosis",
-      "Fuel Injection System",
-      "Brake System",
-      "Transmission System",
-      "Suspension System"
-    ]
+  {
+    name: "Level III",
+    description: "Advanced Automotive Technology"
   },
-
-  "Level IV": {
-    title: "Level IV Automotive Training",
-    topics: [
-      "Electronic Diagnosis",
-      "Engine Performance",
-      "Advanced Electrical Systems",
-      "Vehicle Troubleshooting",
-      "Advanced Maintenance"
-    ]
-  },
-
-  "Engine System": {
-    title: "Engine Practical Training",
-    topics: [
-      "Engine Components",
-      "Four-Stroke Engine Cycle",
-      "Engine Inspection",
-      "Engine Lubrication",
-      "Engine Cooling"
-    ]
-  },
-
-  "Transmission": {
-    title: "Transmission Practical Training",
-    topics: [
-      "Transmission Components",
-      "Manual Transmission",
-      "Clutch System",
-      "Gear Operation",
-      "Transmission Inspection"
-    ]
-  },
-
-  "Brake System": {
-    title: "Brake System Practical Training",
-    topics: [
-      "Brake System Components",
-      "Hydraulic Brake System",
-      "Disc Brake System",
-      "Drum Brake System",
-      "Brake Inspection"
-    ]
-  },
-
-  "Electrical System": {
-    title: "Automotive Electrical Training",
-    topics: [
-      "Electrical Safety",
-      "Battery System",
-      "Starting System",
-      "Charging System",
-      "Lighting System",
-      "Basic Circuit Diagnosis"
-    ]
-  },
-
-  "Fuel System": {
-    title: "Fuel System Practical Training",
-    topics: [
-      "Fuel System Components",
-      "Fuel Tank and Lines",
-      "Fuel Pump",
-      "Fuel Injector",
-      "Fuel System Inspection"
-    ]
-  },
-
-  "Cooling System": {
-    title: "Cooling System Practical Training",
-    topics: [
-      "Cooling System Components",
-      "Radiator",
-      "Water Pump",
-      "Thermostat",
-      "Cooling System Inspection"
-    ]
-  },
-
-  "Suspension": {
-    title: "Suspension Practical Training",
-    topics: [
-      "Suspension Components",
-      "Shock Absorbers",
-      "Springs",
-      "Steering System",
-      "Suspension Inspection"
-    ]
-  },
-
-  "Animation Lab": {
-    title: "Automotive 2D and 3D Animation Lab",
-    topics: [
-      "Engine 2D Animation",
-      "Four-Stroke Cycle Animation",
-      "Transmission Animation",
-      "Brake System Animation",
-      "Electrical System Animation",
-      "Vehicle Component Identification"
-    ]
+  {
+    name: "Level IV",
+    description: "Advanced Practical Training"
   }
+];
 
-};
 
+// 2. AUTOMOTIVE LESSONS
 
-// ==================================
-// OPEN A TRAINING LEVEL OR MODULE
-// ==================================
-
-function openLesson(name) {
-
-  const lesson = lessons[name];
-
-  if (!lesson) {
-    alert("Lesson not available yet.");
-    return;
+const lessons = [
+  {
+    title: "Engine System",
+    level: "Level I",
+    description: "Introduction to engine components and operation."
+  },
+  {
+    title: "Cooling System",
+    level: "Level I",
+    description: "Study of engine cooling components."
+  },
+  {
+    title: "Lubrication System",
+    level: "Level II",
+    description: "Study of engine lubrication."
+  },
+  {
+    title: "Fuel System",
+    level: "Level II",
+    description: "Fuel delivery and engine fuel supply."
+  },
+  {
+    title: "Transmission System",
+    level: "Level III",
+    description: "Study of power transmission."
+  },
+  {
+    title: "Brake System",
+    level: "Level III",
+    description: "Study of automotive braking systems."
+  },
+  {
+    title: "Electrical System",
+    level: "Level IV",
+    description: "Automotive electrical components."
+  },
+  {
+    title: "Suspension and Steering",
+    level: "Level IV",
+    description: "Vehicle suspension and steering systems."
   }
-
-  document.getElementById("lessonTitle").textContent =
-    lesson.title;
-
-  document.getElementById("lessonDescription").textContent =
-    "Select a practical topic to begin learning.";
-
-  const content = document.getElementById("lessonContent");
-
-  content.innerHTML = "";
-
-  lesson.topics.forEach((topic, index) => {
-
-    const card = document.createElement("div");
-    card.className = "module";
-
-    const heading = document.createElement("h3");
-    heading.textContent = (index + 1) + ". " + topic;
-
-    const button = document.createElement("button");
-    button.textContent = "Open Lesson";
-
-    button.onclick = function () {
-      showTopic(topic, name);
-    };
-
-    card.appendChild(heading);
-    card.appendChild(button);
-
-    content.appendChild(card);
-
-  });
-
-  document.getElementById("lessonArea")
-    .scrollIntoView({ behavior: "smooth" });
-
-}
+];
 
 
-// ==================================
-// DISPLAY TOPIC CONTENT
-// ==================================
+// 3. PAGE NAVIGATION
 
-function showTopic(topic, moduleName) {
+const navButtons =
+  document.querySelectorAll(".navbar button");
 
-  document.getElementById("lessonTitle").textContent =
-    topic;
+const pages =
+  document.querySelectorAll(".page");
 
-  document.getElementById("lessonDescription").textContent =
-    "Automotive Practical Training - " + moduleName;
+navButtons.forEach(button => {
 
-  const content = document.getElementById("lessonContent");
+  button.addEventListener("click", () => {
 
-  content.innerHTML = "";
+    const pageId = button.dataset.page;
 
-  const sections = [
-    {
-      title: "Learning Objectives",
-      description:
-        "Identify the main components, explain their functions, and understand the basic operating principles."
-    },
-    {
-      title: "Theory",
-      description:
-        "Study the working principles, construction, and important features of this automotive system."
-    },
-    {
-      title: "Practical Training",
-      description:
-        "Observe the components, identify their locations, and practise inspection activities using appropriate workshop procedures."
-    },
-    {
-      title: "Safety Precautions",
-      description:
-        "Wear appropriate personal protective equipment. Follow workshop safety rules and perform practical activities under qualified instructor supervision."
-    },
-    {
-      title: "Assessment",
-      description:
-        "Answer questions, identify components, explain their functions, and demonstrate the relevant practical skills under supervision."
+    pages.forEach(page => {
+      page.classList.remove("active");
+    });
+
+    const selectedPage =
+      document.getElementById(pageId);
+
+    if (selectedPage) {
+      selectedPage.classList.add("active");
     }
-  ];
-
-  sections.forEach(section => {
-
-    const card = document.createElement("div");
-    card.className = "module";
-
-    const heading = document.createElement("h3");
-    heading.textContent = section.title;
-
-    const paragraph = document.createElement("p");
-    paragraph.textContent = section.description;
-
-    card.appendChild(heading);
-    card.appendChild(paragraph);
-
-    content.appendChild(card);
-
-  });
-
-  const backButton = document.createElement("button");
-
-  backButton.textContent = "Back to Topics";
-
-  backButton.onclick = function () {
-    openLesson(moduleName);
-  };
-
-  content.appendChild(backButton);
-
-}
-
-
-// ==================================
-// AUTOMATICALLY CONNECT ALL DASHBOARD CARDS
-// ==================================
-
-function connectAllLessonCards() {
-
-  const cards = document.querySelectorAll(
-    "main .modules > .module"
-  );
-
-  cards.forEach(card => {
-
-    const heading = card.querySelector("h3");
-
-    if (!heading) return;
-
-    const cardName = heading.textContent
-      .replace(/[^\w\s]/g, "")
-      .trim()
-      .toLowerCase();
-
-    const lessonName = Object.keys(lessons).find(name =>
-      name.toLowerCase() === cardName
-    );
-
-    if (!lessonName) return;
-
-    card.style.cursor = "pointer";
-
-    card.addEventListener("click", function (event) {
-
-      if (event.target.closest("button")) return;
-
-      openLesson(lessonName);
-
-    });
-
-  });
-
-}
-
-
-// ==================================
-// MAKE FUNCTIONS AVAILABLE
-// ==================================
-
-window.openLesson = openLesson;
-window.showTopic = showTopic;
-
-// CONNECT CARDS AFTER PAGE LOAD
-
-if (document.readyState === "loading") {
-
-  document.addEventListener(
-    "DOMContentLoaded",
-    connectAllLessonCards
-  );
-
-} else {
-
-  connectAllLessonCards();
-
-}
-// ==================================
-// CONNECT ALL DASHBOARD MODULES
-// ==================================
-
-document.querySelectorAll("main .modules").forEach(group => {
-
-  group.querySelectorAll(".module").forEach(card => {
-
-    const heading = card.querySelector("h3");
-
-    if (!heading) return;
-
-    const name = heading.textContent
-      .replace(/[^\w\s]/g, "")
-      .trim();
-
-    card.style.cursor = "pointer";
-
-    card.addEventListener("click", function() {
-
-      const lessonName = Object.keys(lessons).find(
-        key => key.toLowerCase() === name.toLowerCase()
-      );
-
-      if (lessonName) {
-        openLesson(lessonName);
-      } else {
-        alert("Lesson not available: " + name);
-      }
-
-    });
 
   });
 
 });
+
+
+// 4. DISPLAY TRAINING LEVELS
+
+function displayLevels() {
+
+  const container =
+    document.getElementById("levelContainer");
+
+  container.innerHTML = "";
+
+  levels.forEach(level => {
+
+    container.innerHTML += `
+      <div class="card">
+
+        <h3>${level.name}</h3>
+
+        <p>${level.description}</p>
+
+        <button onclick="showLevelLessons('${level.name}')">
+          View Lessons
+        </button>
+
+      </div>
+    `;
+
+  });
+
+}
+
+
+// 5. DISPLAY LESSONS
+
+function displayLessons(selectedLevel = "") {
+
+  const container =
+    document.getElementById("lessonContainer");
+
+  container.innerHTML = "";
+
+  const filteredLessons = lessons.filter(lesson => {
+
+    return selectedLevel === "" ||
+      lesson.level === selectedLevel;
+
+  });
+
+  filteredLessons.forEach((lesson, index) => {
+
+    container.innerHTML += `
+      <div class="card">
+
+        <h3>${lesson.title}</h3>
+
+        <p>${lesson.level}</p>
+
+        <p>${lesson.description}</p>
+
+        <button onclick="showLessonDetails(${lessons.indexOf(lesson)})">
+          Open Lesson
+        </button>
+
+      </div>
+    `;
+
+  });
+
+}
+
+
+// 6. SHOW LESSON DETAILS
+
+function showLessonDetails(index) {
+
+  const lesson = lessons[index];
+
+  if (!lesson) return;
+
+  const details =
+    document.getElementById("lessonDetails");
+
+  details.innerHTML = `
+
+    <h2>${lesson.title}</h2>
+
+    <p><strong>Training Level:</strong>
+    ${lesson.level}</p>
+
+    <p><strong>Description:</strong>
+    ${lesson.description}</p>
+
+    <p>Detailed practical training content
+    will be added in the next development stages.</p>
+
+  `;
+
+}
+
+
+// 7. FILTER LESSONS BY LEVEL
+
+function showLevelLessons(levelName) {
+
+  pages.forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById("lessons")
+    .classList.add("active");
+
+  displayLessons(levelName);
+
+}
+
+
+// 8. INITIALIZE SYSTEM
+
+displayLevels();
+
+displayLessons();
+
+console.log("AUTO TECH 3D System Loaded Successfully");
