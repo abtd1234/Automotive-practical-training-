@@ -1,30 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport"
         content="width=device-width, initial-scale=1.0">
 
-  <title>Auto Tech 3D</title>
+  <title>AUTO TECH 3D</title>
 
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <header>
-    <h1>🚗 AUTO TECH 3D</h1>
-    <p>Automotive Practical Training System</p>
-  </header>
+<header>
+  <h1>🚗 AUTO TECH 3D</h1>
+  <p>Automotive Practical Training System</p>
+</header>
 
-  <main>
-    <section class="welcome">
-      <h2>Welcome to Automotive Training</h2>
-      <p>Learn Automotive Technology
-         through Practical Lessons and Animation.</p>
-    </section>
+<main>
 
-    <section class="modules">
+  <section class="welcome">
+    <h2>Welcome to AUTO TECH 3D</h2>
+    <p>
+      Learn Automotive Technology through
+      Practical Lessons, 2D and 3D Animation.
+    </p>
+  </section>
+
+  <section class="welcome">
+    <h2>Training Levels</h2>
+
+    <div class="modules">
+
+      <div class="module">
+        <h3>Level I</h3>
+        <p>Basic Automotive Skills</p>
+      </div>
+
+      <div class="module">
+        <h3>Level II</h3>
+        <p>Automotive Maintenance</p>
+      </div>
+
+      <div class="module">
+        <h3>Level III</h3>
+        <p>Advanced Automotive Skills</p>
+      </div>
+
+      <div class="module">
+        <h3>Level IV</h3>
+        <p>Advanced Diagnosis and Repair</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2 style="margin-bottom:15px;">
+      Practical Training Modules
+    </h2>
+
+    <div class="modules">
 
       <div class="module">
         <h3>🔧 Engine System</h3>
@@ -38,7 +75,7 @@
 
       <div class="module">
         <h3>🛑 Brake System</h3>
-        <p>Brake inspection and maintenance.</p>
+        <p>Brake inspection and servicing.</p>
       </div>
 
       <div class="module">
@@ -46,14 +83,51 @@
         <p>Battery, starter and alternator.</p>
       </div>
 
-    </section>
-  </main>
+      <div class="module">
+        <h3>⛽ Fuel System</h3>
+        <p>Fuel supply and injection.</p>
+      </div>
 
-  <footer>
-    <p>Auto Tech 3D | Version 1.0</p>
-  </footer>
+      <div class="module">
+        <h3>🌡️ Cooling System</h3>
+        <p>Radiator and cooling maintenance.</p>
+      </div>
 
-  <script src="script.js"></script>
+      <div class="module">
+        <h3>🚘 Suspension</h3>
+        <p>Steering and suspension systems.</p>
+      </div>
+
+      <div class="module">
+        <h3>🎬 Animation Lab</h3>
+        <p>2D and 3D practical demonstrations.</p>
+      </div>
+
+    </div>
+  </section>
+
+<section class="welcome" id="lessonArea">
+
+  <h2 id="lessonTitle">
+    Practical Learning Center
+  </h2>
+
+  <p id="lessonDescription">
+    Select a training level or module
+    to start learning.
+  </p>
+
+  <div id="lessonContent"></div>
+
+</section>
+</main>
+
+<footer>
+  <p>AUTO TECH 3D | Version 1.0</p>
+  <p>Automotive Practical Training</p>
+</footer>
+
+<script src="script.js"></script>
 
 </body>
 </html>
