@@ -33,13 +33,13 @@
 
     <div class="modules">
 
-     <div class="module"
+   <div class="module"
      onclick="openLesson('Level I')">
 
   <h3>Level I</h3>
   <p>Basic Automotive Skills</p>
 
-</div>
+</div> 
 
       <div class="module">
         <h3>Level II</h3>
@@ -108,8 +108,7 @@
 
     </div>
   </section>
-
-<section class="welcome" id="lessonArea">
+ <section class="welcome" id="lessonArea">
 
   <h2 id="lessonTitle">
     Practical Learning Center
@@ -122,7 +121,8 @@
 
   <div id="lessonContent"></div>
 
-</section>
+</section> 
+
 </main>
 
 <footer>
