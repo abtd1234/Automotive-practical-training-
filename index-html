@@ -33,10 +33,13 @@
 
     <div class="modules">
 
-      <div class="module">
-        <h3>Level I</h3>
-        <p>Basic Automotive Skills</p>
-      </div>
+     <div class="module"
+     onclick="openLesson('Level I')">
+
+  <h3>Level I</h3>
+  <p>Basic Automotive Skills</p>
+
+</div>
 
       <div class="module">
         <h3>Level II</h3>
