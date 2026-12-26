@@ -17,6 +17,7 @@
   <h1>🚗 AUTO TECH 3D</h1>
   <p>Automotive Practical Training System</p>
 </header>
+  <main>
 
 <section class="training">
 
@@ -74,6 +75,15 @@
   <p>Explore automotive systems visually.</p>
 </div>
 
+ <div id="modulePage" class="module-page" style="display:none;">
+
+      <button onclick="goHome()">← Back</button>
+
+      <h2 id="moduleTitle"></h2>
+
+      <div id="moduleContent"></div>
+
+    </div> 
     <div class="engine-cycles">
 
       <h2>Four-Stroke Engine Cycle</h2>
@@ -127,38 +137,140 @@
 
 <script>
 
-function openModule(moduleName) {
+ const moduleLessons = {
 
-  const modules = {
+  engine: {
+    title: "Engine System | የሞተር ሲስተም",
+    content: `
+      <h3>Engine Components | የሞተር ክፍሎች</h3>
+      <p>English: The engine converts fuel energy into mechanical power.</p>
+      <p>አማርኛ፦ ሞተር የነዳጅን ኃይል ወደ ሜካኒካል ኃይል ይቀይራል።</p>
+      <h3>Four Stroke Engine | አራት ዙር ሞተር</h3>
+      <p>Intake, Compression, Power and Exhaust.</p>
+      <p>መሳብ፣ መጭመቅ፣ ኃይል መስጠት እና ጋዝ ማስወጣት።</p>
+    `
+  },
 
-    engine: "ENGINE SYSTEM\n\n1. Engine Components\n2. Four Stroke Engine\n3. Engine Maintenance",
+  fuel: {
+    title: "Fuel System | የነዳጅ ሲስተም",
+    content: `
+      <h3>Fuel System Components | የነዳጅ ክፍሎች</h3>
+      <p>English: The fuel system supplies fuel to the engine.</p>
+      <p>አማርኛ፦ የነዳጅ ሲስተም ነዳጅን ወደ ሞተር ያቀርባል።</p>
+      <p>Fuel Tank, Fuel Pump, Filter and Injector.</p>
+      <p>የነዳጅ ታንክ፣ ፓምፕ፣ ማጣሪያ እና ኢንጀክተር።</p>
+    `
+  },
 
-    fuel: "FUEL SYSTEM\n\n1. Fuel Tank\n2. Fuel Pump\n3. Fuel Injector\n4. Fuel Maintenance",
+  cooling: {
+    title: "Cooling System | የማቀዝቀዣ ሲስተም",
+    content: `
+      <p>English: The cooling system controls engine temperature.</p>
+      <p>አማርኛ፦ የማቀዝቀዣ ሲስተም የሞተርን ሙቀት ይቆጣጠራል።</p>
+      <p>Radiator, Water Pump, Thermostat and Coolant.</p>
+      <p>ሬዲያተር፣ የውሃ ፓምፕ፣ ቴርሞስታት እና ኩላንት።</p>
+    `
+  },
 
-    cooling: "COOLING SYSTEM\n\n1. Radiator\n2. Water Pump\n3. Thermostat\n4. Coolant Maintenance",
+  lubrication: {
+    title: "Lubrication System | የቅባት ሲስተም",
+    content: `
+      <p>English: Lubrication reduces friction between moving parts.</p>
+      <p>አማርኛ፦ ቅባት በሚንቀሳቀሱ ክፍሎች መካከል ያለውን ግጭት ይቀንሳል።</p>
+      <p>Oil Pump, Oil Filter and Engine Oil.</p>
+      <p>የዘይት ፓምፕ፣ የዘይት ማጣሪያ እና የሞተር ዘይት።</p>
+    `
+  },
 
-    lubrication: "LUBRICATION SYSTEM\n\n1. Engine Oil\n2. Oil Pump\n3. Oil Filter\n4. Lubrication Maintenance",
+  transmission: {
+    title: "Transmission System | የማስተላለፊያ ሲስተም",
+    content: `
+      <p>English: The transmission transfers engine power to the wheels.</p>
+      <p>አማርኛ፦ የማስተላለፊያ ሲስተም የሞተርን ኃይል ወደ ጎማዎች ያስተላልፋል።</p>
+      <p>Clutch, Gearbox, Driveshaft and Differential.</p>
+      <p>ክላች፣ ጊርቦክስ፣ ድራይቭሻፍት እና ዲፈረንሻል።</p>
+    `
+  },
 
-    transmission: "TRANSMISSION SYSTEM\n\n1. Clutch\n2. Gearbox\n3. Driveshaft\n4. Differential",
+  brake: {
+    title: "Brake System | የብሬክ ሲስተም",
+    content: `
+      <p>English: The brake system slows down or stops a vehicle.</p>
+      <p>አማርኛ፦ የብሬክ ሲስተም ተሽከርካሪን ያዘገያል ወይም ያቆማል።</p>
+      <p>Brake Pedal, Master Cylinder, Disc and Pads.</p>
+      <p>የብሬክ ፔዳል፣ ማስተር ሲሊንደር፣ ዲስክ እና ፓድ።</p>
+    `
+  },
 
-    brake: "BRAKE SYSTEM\n\n1. Brake Pedal\n2. Master Cylinder\n3. Disc Brake\n4. Brake Maintenance",
+  electrical: {
+    title: "Electrical System | የኤሌክትሪክ ሲስተም",
+    content: `
+      <p>English: The electrical system supplies and controls electrical power.</p>
+      <p>አማርኛ፦ የኤሌክትሪክ ሲስተም የኤሌክትሪክ ኃይልን ያቀርባል እና ይቆጣጠራል።</p>
+      <p>Battery, Alternator, Starter Motor and Lights.</p>
+      <p>ባትሪ፣ አልተርኔተር፣ ስታርተር ሞተር እና መብራቶች።</p>
+    `
+  },
 
-    electrical: "ELECTRICAL SYSTEM\n\n1. Battery\n2. Alternator\n3. Starter Motor\n4. Lighting System",
+  suspension: {
+    title: "Suspension and Steering | የሰስፔንሽንና ስቲሪንግ",
+    content: `
+      <p>English: These systems improve vehicle stability and direction control.</p>
+      <p>አማርኛ፦ እነዚህ ሲስተሞች የተሽከርካሪን መረጋጋትና አቅጣጫ መቆጣጠር ያሻሽላሉ።</p>
+      <p>Shock Absorber, Spring and Steering Gear.</p>
+      <p>ሾክ አብሶርበር፣ ስፕሪንግ እና ስቲሪንግ ጊር።</p>
+    `
+  },
 
-    suspension: "SUSPENSION AND STEERING\n\n1. Shock Absorber\n2. Spring\n3. Steering Gear\n4. Wheel Alignment",
+  workshop: {
+    title: "Practical Workshop | ተግባራዊ ወርክሾፕ",
+    content: `
+      <p>English: Workshop training develops practical maintenance skills.</p>
+      <p>አማርኛ፦ የወርክሾፕ ስልጠና ተግባራዊ የጥገና ክህሎትን ያዳብራል።</p>
+      <p>Workshop Safety, Tools, Inspection and Maintenance.</p>
+      <p>የወርክሾፕ ደህንነት፣ መሳሪያዎች፣ ምርመራ እና ጥገና።</p>
+    `
+  },
 
-    workshop: "PRACTICAL WORKSHOP\n\n1. Workshop Safety\n2. Tools Identification\n3. Vehicle Inspection\n4. Maintenance Practice",
-
-    animation: "3D ANIMATION LEARNING\n\n1. Engine Animation\n2. Cooling Animation\n3. Transmission Animation\n4. Brake Animation"
-
-  };
-
-  if (modules[moduleName]) {
-    alert(modules[moduleName]);
+  animation: {
+    title: "3D Animation Learning | 3D አኒሜሽን",
+    content: `
+      <p>English: Learn automotive systems through visual animation.</p>
+      <p>አማርኛ፦ የአውቶሞቲቭ ሲስተሞችን በእይታዊ አኒሜሽን ይማሩ።</p>
+      <p>Engine, Cooling, Transmission and Brake Animation.</p>
+      <p>የሞተር፣ የማቀዝቀዣ፣ የማስተላለፊያ እና የብሬክ አኒሜሽን።</p>
+    `
   }
 
+};
+
+function openModule(moduleName) {
+
+  const lesson = moduleLessons[moduleName];
+
+  if (!lesson) return;
+
+  document.getElementById("moduleTitle").textContent =
+    lesson.title;
+
+  document.getElementById("moduleContent").innerHTML =
+    lesson.content;
+
+  document.getElementById("modulePage").style.display =
+    "block";
+
+  document.querySelector(".training").style.display =
+    "none";
 }
 
+function goHome() {
+
+  document.getElementById("modulePage").style.display =
+    "none";
+
+  document.querySelector(".training").style.display =
+    "block";
+} 
 </script>
 </body>
 </html>
