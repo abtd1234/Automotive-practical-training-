@@ -572,3 +572,74 @@ displayLevels();
 displayLessons();
 
 console.log("AUTO TECH 3D System Loaded Successfully");
+// FOUR STROKE ENGINE ANIMATION
+
+const engineStages = [
+  {
+    title: "1. Intake Stroke | የመሳብ ዙር",
+    description: "Air enters the cylinder. | አየር ወደ ሲሊንደር ይገባል።",
+    position: "15px"
+  },
+  {
+    title: "2. Compression Stroke | የመጭመቅ ዙር",
+    description: "The piston moves upward. | ፒስተኑ ወደ ላይ ይንቀሳቀሳል።",
+    position: "125px"
+  },
+  {
+    title: "3. Power Stroke | የኃይል ዙር",
+    description: "Combustion pushes the piston down. | የቃጠሎ ኃይል ፒስተኑን ወደ ታች ይገፋል።",
+    position: "15px"
+  },
+  {
+    title: "4. Exhaust Stroke | የጋዝ ማስወጫ ዙር",
+    description: "Exhaust gases leave the cylinder. | የተቃጠለ ጋዝ ከሲሊንደር ይወጣል።",
+    position: "125px"
+  }
+];
+
+let currentEngineStage = 0;
+
+function startEngineCycle() {
+
+  const stage = engineStages[currentEngineStage];
+
+  document.getElementById("cycleTitle").textContent =
+    stage.title;
+
+  document.getElementById("cycleDescription").textContent =
+    stage.description;
+
+  document.getElementById("animationStatus").textContent =
+    stage.title;
+
+  document.getElementById("piston").style.bottom =
+    stage.position;
+
+  currentEngineStage++;
+
+  if (currentEngineStage >= engineStages.length) {
+    currentEngineStage = 0;
+  }
+}
+// AUTOMATIC ENGINE ANIMATION
+
+let engineTimer = null;
+
+function playEngineCycle() {
+
+  if (engineTimer !== null) return;
+
+  startEngineCycle();
+
+  engineTimer = setInterval(function () {
+    startEngineCycle();
+  }, 2000);
+}
+
+function stopEngineCycle() {
+
+  if (engineTimer !== null) {
+    clearInterval(engineTimer);
+    engineTimer = null;
+  }
+}
