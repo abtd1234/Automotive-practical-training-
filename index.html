@@ -24,15 +24,15 @@
 
   <div class="module-container">
 
-    <div class="module">
-      <h3>Engine System</h3>
-      <p>Learn engine components and operation.</p>
-    </div>
+  <div class="module" onclick="openModule('engine')">
+  <h3>🔧 Engine System</h3>
+  <p>Learn engine components and operation.</p>
+</div>  
 
-    <div class="module">
-      <h3>Fuel System</h3>
-      <p>Study fuel supply and injection systems.</p>
-    </div>
+<div class="module" onclick="openModule('fuel')">
+  <h3>⛽ Fuel System</h3>
+  <p>Study fuel supply and injection systems.</p>
+</div>  
 
     <div class="module">
       <h3>Cooling System</h3>
@@ -201,5 +201,20 @@
 
 <script src="script.js"></script>
 
+<script>
+
+function openModule(moduleName) {
+
+  if (moduleName === "engine") {
+    alert("ENGINE SYSTEM\n\n1. Engine Components\n2. Four Stroke Engine\n3. Engine Maintenance");
+  }
+
+  else if (moduleName === "fuel") {
+    alert("FUEL SYSTEM\n\n1. Fuel Tank\n2. Fuel Pump\n3. Fuel Injector\n4. Fuel Maintenance");
+  }
+
+}
+
+</script>
 </body>
 </html>
