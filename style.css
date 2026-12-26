@@ -248,3 +248,45 @@ footer {
   color: #087e8b;
   margin-top: 20px;
 }
+/* TRAINING MODULES */
+
+.training {
+  padding: 30px 15px;
+  text-align: center;
+}
+
+.training h2 {
+  color: #071e36;
+  margin-bottom: 25px;
+}
+
+.module-container {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.module {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  border-left: 5px solid #087e8b;
+  transition: 0.3s;
+}
+
+.module:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+.module h3 {
+  color: #087e8b;
+  margin-bottom: 10px;
+}
+
+.module p {
+  color: #475569;
+  font-size: 14px;
+}
