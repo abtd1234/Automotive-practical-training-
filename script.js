@@ -366,3 +366,35 @@ showEngineStage(0);
 displayEngineComponents();
 
 console.log("AUTO TECH 3D Loaded Successfully");
+// OPEN TRAINING MODULE
+
+function openModule(name) {
+
+  const modulePage = document.getElementById("modulePage");
+  const moduleTitle = document.getElementById("moduleTitle");
+  const moduleContent = document.getElementById("moduleContent");
+
+  if (!modulePage || !moduleTitle || !moduleContent) return;
+
+  modulePage.style.display = "block";
+
+  moduleTitle.textContent = name;
+
+  moduleContent.innerHTML = `
+    <h2>${name} Training</h2>
+    <p>Welcome to Automotive Practical Training.</p>
+  `;
+
+  window.scrollTo(0, 0);
+}
+
+
+// RETURN HOME
+
+function goHome() {
+
+  document.getElementById("modulePage").style.display = "none";
+
+  window.scrollTo(0, 0);
+
+}
