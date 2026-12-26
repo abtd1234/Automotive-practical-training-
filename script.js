@@ -369,7 +369,8 @@ console.log("AUTO TECH 3D Loaded Successfully");
 // OPEN TRAINING MODULE
 
 function openModule(name) {
-
+   
+console.log("OPEN MODULE WORKING:", name);
   const modulePage = document.getElementById("modulePage");
   const moduleTitle = document.getElementById("moduleTitle");
   const moduleContent = document.getElementById("moduleContent");
