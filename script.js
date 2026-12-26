@@ -149,24 +149,33 @@ function showLessonDetails(index) {
 
 function displayEngineComponents() {
 
-  const container = document.getElementById("engineComponentContainer");
+  const container = document.getElementById(
+    "engineComponentContainer"
+  );
 
   if (!container) return;
 
   container.innerHTML = "";
 
-  engineComponents.forEach((part, index) => {
+  engineComponentDetails.forEach((part, index) => {
 
     container.innerHTML += `
       <div class="card">
         <h3>${index + 1}. ${part.name}</h3>
+
         <p><strong>አማርኛ:</strong> ${part.amharic}</p>
-        <p><strong>Function:</strong> ${part.function}</p>
+
+        <p><strong>Function:</strong>
+          ${part.description}
+        </p>
+
+        <p><strong>ተግባር:</strong>
+          ${part.descriptionAm}
+        </p>
       </div>
     `;
   });
 }
-
 // 9. FILTER LESSONS
 
 function showLevelLessons(levelName) {
@@ -323,5 +332,40 @@ displayLevels();
 displayLessons();
 
 showEngineStage(0);
+displayEngineComponents();
 
 console.log("AUTO TECH 3D Loaded Successfully");
+// ENGINE COMPONENT DETAILS
+
+const engineComponentDetails = [
+  {
+    name: "Piston",
+    amharic: "ፒስተን",
+    description: "Moves up and down inside the cylinder.",
+    descriptionAm: "በሲሊንደር ውስጥ ወደ ላይና ወደ ታች ይንቀሳቀሳል።"
+  },
+  {
+    name: "Connecting Rod",
+    amharic: "ኮኔክቲንግ ሮድ",
+    description: "Connects the piston to the crankshaft.",
+    descriptionAm: "ፒስተኑን ከክራንክሻፍት ጋር ያገናኛል።"
+  },
+  {
+    name: "Crankshaft",
+    amharic: "ክራንክሻፍት",
+    description: "Converts piston movement into rotary motion.",
+    descriptionAm: "የፒስተንን ቀጥተኛ እንቅስቃሴ ወደ ዙሪያዊ እንቅስቃሴ ይቀይራል።"
+  },
+  {
+    name: "Inlet Valve",
+    amharic: "የመግቢያ ቫልቭ",
+    description: "Controls air entry into the cylinder.",
+    descriptionAm: "አየር ወደ ሲሊንደር መግባትን ይቆጣጠራል።"
+  },
+  {
+    name: "Exhaust Valve",
+    amharic: "የጭስ መውጫ ቫልቭ",
+    description: "Controls exhaust gas leaving the cylinder.",
+    descriptionAm: "የተቃጠለ ጋዝ ከሲሊንደር መውጣትን ይቆጣጠራል።"
+  }
+];
