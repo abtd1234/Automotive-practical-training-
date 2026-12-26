@@ -337,3 +337,122 @@ footer {
   font-weight: bold;
   color: #075985;
 }
+/* FOUR STROKE ENGINE - IMPROVED */
+
+.engine-visual {
+  position: relative;
+  width: 280px;
+  height: 390px;
+  margin: 25px auto;
+}
+
+.valves {
+  display: flex;
+  justify-content: space-around;
+  height: 45px;
+  gap: 15px;
+}
+
+.valve {
+  background: #0e7490;
+  color: white;
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.valve.open {
+  background: #16a34a;
+  transform: translateY(-8px);
+}
+
+.cylinder {
+  width: 150px;
+  height: 235px;
+  margin: auto;
+  background: #94a3b8;
+  border: 9px solid #334155;
+  border-radius: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cycle-piston {
+  position: absolute;
+  left: 0;
+  top: 20px;
+  width: 100%;
+  height: 42px;
+  background: #475569;
+  border: 4px solid white;
+  border-radius: 6px;
+  color: white;
+  text-align: center;
+  line-height: 34px;
+  font-weight: bold;
+  transition: top 0.8s ease-in-out;
+  z-index: 2;
+}
+
+.connecting-rod {
+  position: absolute;
+  width: 12px;
+  height: 110px;
+  background: #64748b;
+  border: 2px solid #334155;
+  left: 50%;
+  top: 270px;
+  transform: translateX(-50%);
+  transform-origin: top center;
+  transition: transform 0.8s ease;
+  border-radius: 5px;
+}
+
+.crankshaft-wheel {
+  width: 65px;
+  height: 65px;
+  border: 9px solid #334155;
+  border-radius: 50%;
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  background: #0e7490;
+}
+
+.crank-pin {
+  width: 15px;
+  height: 15px;
+  background: #f59e0b;
+  border-radius: 50%;
+  position: absolute;
+  top: 5px;
+  right: 5px;
+}
+
+#spark {
+  position: absolute;
+  top: 65px;
+  left: 55px;
+  font-size: 28px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 3;
+}
+
+#spark.active {
+  opacity: 1;
+}
+
+#animationStatus {
+  color: #075985;
+  font-weight: bold;
+  text-align: center;
+  margin: 15px;
+}
+
+.engine-cycles button {
+  margin: 5px;
+}
