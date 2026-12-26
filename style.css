@@ -395,6 +395,26 @@ footer {
   transition: top 0.8s ease-in-out;
   z-index: 2;
 }
+.engine-visual {
+  position: relative;
+  width: 100%;
+  max-width: 350px;
+  height: 390px;
+  margin: 20px auto;
+  overflow: hidden;
+}
+
+.cylinder {
+  position: absolute;
+  top: 45px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  height: 235px;
+  border: 7px solid #334155;
+  background: #e2e8f0;
+  border-radius: 8px;
+}
 
 .connecting-rod {
   position: absolute;
