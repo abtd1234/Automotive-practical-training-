@@ -456,3 +456,7 @@ footer {
 .engine-cycles button {
   margin: 5px;
 }
+.crankshaft-wheel {
+  transform: translateX(-50%) rotate(var(--crank-angle, 0deg));
+  transition: transform 0.8s ease;
+}
