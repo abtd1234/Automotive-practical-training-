@@ -501,3 +501,66 @@ footer {
 .spark {
   transition: opacity 0.4s ease;
 }
+/* CRANKSHAFT ROTATION */
+
+.crankshaft-wheel {
+  transform-origin: center center;
+  transition: transform 2.3s ease-in-out;
+}
+
+.crank-pin {
+  transform-origin: center center;
+  transition: transform 2.3s ease-in-out;
+}
+
+/* ENGINE PARTS SMOOTH MOVEMENT */
+
+.cycle-piston {
+  transition: top 2.3s ease-in-out;
+}
+
+.connecting-rod {
+  transition: transform 2.3s ease-in-out;
+}
+/* ENGINE VISUAL IMPROVEMENT */
+
+.engine-visual {
+  position: relative;
+  perspective: 900px;
+  background: linear-gradient(145deg, #dbeafe, #94a3b8);
+  border: 2px solid #64748b;
+  border-radius: 18px;
+  padding: 25px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.cylinder {
+  background: linear-gradient(
+    90deg,
+    #475569,
+    #cbd5e1,
+    #475569
+  );
+  border: 3px solid #334155;
+  border-radius: 12px;
+}
+
+.cycle-piston {
+  background: linear-gradient(
+    90deg,
+    #64748b,
+    #f8fafc,
+    #64748b
+  );
+  border: 2px solid #1e293b;
+  border-radius: 8px;
+  font-weight: bold;
+  color: #0f172a;
+}
+
+.crankshaft-wheel {
+  border: 7px solid #334155;
+  background: radial-gradient(circle, #94a3b8, #475569);
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
