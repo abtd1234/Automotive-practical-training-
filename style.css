@@ -480,3 +480,24 @@ footer {
   transform: translateX(-50%) rotate(var(--crank-angle, 0deg));
   transition: transform 0.8s ease;
 }
+/* SMOOTH ENGINE ANIMATION */
+
+.cycle-piston {
+  transition: top 2.3s ease-in-out;
+}
+
+.connecting-rod {
+  transition: transform 2.3s ease-in-out;
+}
+
+.crankshaft-wheel {
+  transition: transform 2.3s ease-in-out;
+}
+
+.valve {
+  transition: all 0.5s ease;
+}
+
+.spark {
+  transition: opacity 0.4s ease;
+}
