@@ -24,6 +24,8 @@ const lessons = [
   { title: "Suspension and Steering", level: "Level IV", description: "Vehicle suspension and steering systems." }
 ];
 
+console.log("Engine Details:", engineComponentDetails);
+console.log("Container:", document.getElementById("engineComponentContainer"));
 // 8. ENGINE COMPONENTS
 
 function displayEngineComponents() {
