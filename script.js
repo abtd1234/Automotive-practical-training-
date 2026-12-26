@@ -322,6 +322,8 @@ function stopEngineCycle() {
 displayLevels();
 displayLessons();
 
+showEngineStage(0);
+
 console.log("AUTO TECH 3D Loaded Successfully");
 
     <h2>${lesson.title}</h2>
