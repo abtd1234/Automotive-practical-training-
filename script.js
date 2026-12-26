@@ -24,19 +24,35 @@ const lessons = [
   { title: "Suspension and Steering", level: "Level IV", description: "Vehicle suspension and steering systems." }
 ];
 
-// 3. ENGINE COMPONENTS
+// 8. ENGINE COMPONENTS
 
-const engineComponents = [
-  { name: "Cylinder Block", amharic: "የሲሊንደር ብሎክ", function: "Supports engine components and contains cylinders." },
-  { name: "Cylinder Head", amharic: "የሲሊንደር ራስ", function: "Covers cylinders and houses valves." },
-  { name: "Piston", amharic: "ፒስተን", function: "Moves inside the cylinder." },
-  { name: "Connecting Rod", amharic: "ማገናኛ ዘንግ", function: "Connects piston to crankshaft." },
-  { name: "Crankshaft", amharic: "ክራንክሻፍት", function: "Converts reciprocating motion into rotary motion." },
-  { name: "Camshaft", amharic: "ካምሻፍት", function: "Controls engine valve operation." },
-  { name: "Intake Valve", amharic: "የመግቢያ ቫልቭ", function: "Allows fresh air into the cylinder." },
-  { name: "Exhaust Valve", amharic: "የማስወጫ ቫልቭ", function: "Allows exhaust gases to leave." }
-];
+function displayEngineComponents() {
 
+  const container = document.getElementById(
+    "engineComponentContainer"
+  );
+
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  engineComponents.forEach((part, index) => {
+
+    container.innerHTML += `
+      <div class="card">
+        <h3>${index + 1}. ${part.name}</h3>
+
+        <p><strong>አማርኛ:</strong>
+          ${part.amharic}
+        </p>
+
+        <p><strong>Function:</strong>
+          ${part.function}
+        </p>
+      </div>
+    `;
+  });
+}
 // 4. PAGE NAVIGATION
 
 const navButtons = document.querySelectorAll(".navbar button");
