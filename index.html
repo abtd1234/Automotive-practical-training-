@@ -129,12 +129,32 @@
 
 function openModule(moduleName) {
 
-  if (moduleName === "engine") {
-    alert("ENGINE SYSTEM\n\n1. Engine Components\n2. Four Stroke Engine\n3. Engine Maintenance");
-  }
+  const modules = {
 
-  else if (moduleName === "fuel") {
-    alert("FUEL SYSTEM\n\n1. Fuel Tank\n2. Fuel Pump\n3. Fuel Injector\n4. Fuel Maintenance");
+    engine: "ENGINE SYSTEM\n\n1. Engine Components\n2. Four Stroke Engine\n3. Engine Maintenance",
+
+    fuel: "FUEL SYSTEM\n\n1. Fuel Tank\n2. Fuel Pump\n3. Fuel Injector\n4. Fuel Maintenance",
+
+    cooling: "COOLING SYSTEM\n\n1. Radiator\n2. Water Pump\n3. Thermostat\n4. Coolant Maintenance",
+
+    lubrication: "LUBRICATION SYSTEM\n\n1. Engine Oil\n2. Oil Pump\n3. Oil Filter\n4. Lubrication Maintenance",
+
+    transmission: "TRANSMISSION SYSTEM\n\n1. Clutch\n2. Gearbox\n3. Driveshaft\n4. Differential",
+
+    brake: "BRAKE SYSTEM\n\n1. Brake Pedal\n2. Master Cylinder\n3. Disc Brake\n4. Brake Maintenance",
+
+    electrical: "ELECTRICAL SYSTEM\n\n1. Battery\n2. Alternator\n3. Starter Motor\n4. Lighting System",
+
+    suspension: "SUSPENSION AND STEERING\n\n1. Shock Absorber\n2. Spring\n3. Steering Gear\n4. Wheel Alignment",
+
+    workshop: "PRACTICAL WORKSHOP\n\n1. Workshop Safety\n2. Tools Identification\n3. Vehicle Inspection\n4. Maintenance Practice",
+
+    animation: "3D ANIMATION LEARNING\n\n1. Engine Animation\n2. Cooling Animation\n3. Transmission Animation\n4. Brake Animation"
+
+  };
+
+  if (modules[moduleName]) {
+    alert(modules[moduleName]);
   }
 
 }
