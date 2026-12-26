@@ -161,7 +161,7 @@ function showLessonDetails(index) {
   }
 }
 
-// 8. ENGINE COMPONENTS
+// DISPLAY ENGINE COMPONENTS
 
 function displayEngineComponents() {
 
@@ -177,17 +177,24 @@ function displayEngineComponents() {
 
     container.innerHTML += `
       <div class="card">
+
         <h3>${index + 1}. ${part.name}</h3>
 
-        <p><strong>አማርኛ:</strong> ${part.amharic}</p>
+        <p>
+          <strong>አማርኛ:</strong>
+          ${part.amharic}
+        </p>
 
-        <p><strong>Function:</strong>
+        <p>
+          <strong>Function:</strong>
           ${part.description}
         </p>
 
-        <p><strong>ተግባር:</strong>
+        <p>
+          <strong>ማብራሪያ:</strong>
           ${part.descriptionAm}
         </p>
+
       </div>
     `;
   });
@@ -342,14 +349,6 @@ function stopEngineCycle() {
   }
 }
 
-// 15. INITIALIZE
-
-displayLevels();
-displayLessons();
-
-showEngineStage(0);
-displayEngineComponents();
-
 console.log("AUTO TECH 3D Loaded Successfully");
 // ENGINE COMPONENT DETAILS
 
@@ -385,3 +384,12 @@ const engineComponentDetails = [
     descriptionAm: "የተቃጠለ ጋዝ ከሲሊንደር መውጣትን ይቆጣጠራል።"
   }
 ];
+// INITIALIZE
+
+displayLevels();
+displayLessons();
+
+showEngineStage(0);
+displayEngineComponents();
+
+console.log("AUTO TECH 3D Loaded Successfully");
